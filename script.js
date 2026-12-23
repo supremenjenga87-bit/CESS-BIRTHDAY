@@ -1,24 +1,16 @@
-const music = document.querySelector('#background-song');
-const musicToggle = document.querySelector('#music-toggle');
-if (music && musicToggle) {
-  musicToggle.addEventListener('click', async () => {
-    if (music.paused) {
-      try { await music.play(); musicToggle.setAttribute('aria-pressed', 'true'); musicToggle.querySelector('span').textContent = 'Pause music'; }
-      catch { musicToggle.querySelector('span').textContent = 'Song unavailable'; }
-    } else { music.pause(); musicToggle.setAttribute('aria-pressed', 'false'); musicToggle.querySelector('span').textContent = 'Play a song ♫'; }
-  });
-  musicToggle.querySelector('span').textContent = music.paused ? 'Play a song ♫' : 'Pause music';
-  music.addEventListener('error', () => { musicToggle.querySelector('span').textContent = 'Song unavailable'; });
-}
-
-const lightbox = document.querySelector('#lightbox');
+﻿const lightbox = document.querySelector('#lightbox');
 if (lightbox) {
   const expanded = lightbox.querySelector('img');
-  document.querySelectorAll('[data-image]').forEach((button) => button.addEventListener('click', () => {
-    expanded.src = button.dataset.image;
-    expanded.alt = button.querySelector('img').alt;
-    lightbox.showModal();
-  }));
+  const photos = [...document.querySelectorAll('[data-image]')];
+  let current = 0;
+  const controls = document.createElement('div'); controls.className = 'lightbox-controls';
+  controls.innerHTML = '<button type="button" data-prev aria-label="Previous photo">← Previous</button><button type="button" data-next aria-label="Next photo">Next →</button>';
+  lightbox.append(controls);
+  const show = index => { current = (index + photos.length) % photos.length; expanded.src = photos[current].dataset.image; expanded.alt = photos[current].querySelector('img')?.alt || `Memory ${current + 1}`; };
+  photos.forEach((button, index) => button.addEventListener('click', () => { show(index); lightbox.showModal(); }));
+  controls.querySelector('[data-prev]').addEventListener('click', () => show(current - 1));
+  controls.querySelector('[data-next]').addEventListener('click', () => show(current + 1));
   lightbox.querySelector('.close').addEventListener('click', () => lightbox.close());
-  lightbox.addEventListener('click', (event) => { if (event.target === lightbox) lightbox.close(); });
+  lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); });
+  lightbox.addEventListener('keydown', event => { if (event.key === 'ArrowLeft') show(current - 1); if (event.key === 'ArrowRight') show(current + 1); });
 }

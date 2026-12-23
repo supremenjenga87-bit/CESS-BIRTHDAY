@@ -8,7 +8,7 @@
   player.tabIndex = 0;
   video.parentNode.insertBefore(player, video);
   player.append(video);
-  player.insertAdjacentHTML('beforeend', `<div class="player-loading" aria-hidden="true"><span></span>Loading video</div><div class="player-error" role="alert" hidden>We couldn't load this video. Please try again later.</div><div class="player-controls"><button class="player-play" type="button" data-play aria-label="Play video"><span class="play-icon" aria-hidden="true">â–¶</span><span class="play-label">Play a little video ♡</span></button><span class="player-time"><span data-current>0:00</span><span class="time-divider">/</span><span data-duration>0:00</span></span><input class="player-progress" data-progress type="range" min="0" max="1000" value="0" aria-label="Seek video"><button class="player-icon" type="button" data-mute aria-label="Mute video">ðŸ”Š</button><input class="player-volume" data-volume type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume"><select class="player-speed" data-speed aria-label="Playback speed"><option value="0.5">0.5Ã—</option><option value="0.75">0.75Ã—</option><option value="1" selected>1Ã—</option><option value="1.25">1.25Ã—</option><option value="1.5">1.5Ã—</option><option value="2">2Ã—</option></select><button class="player-icon" type="button" data-fullscreen aria-label="Enter fullscreen">â›¶</button></div>`);
+  player.insertAdjacentHTML('beforeend', `<div class="player-loading" aria-hidden="true"><span></span>Loading video</div><div class="player-error" role="alert" hidden>We couldn't load this video. Please try again later.</div><div class="player-controls"><button class="player-play" type="button" data-play aria-label="Play video"><span class="play-icon" aria-hidden="true">▶</span><span class="play-label">Play a little video ♡</span></button><span class="player-time"><span data-current>0:00</span><span class="time-divider">/</span><span data-duration>0:00</span></span><input class="player-progress" data-progress type="range" min="0" max="1000" value="0" aria-label="Seek video"><button class="player-icon" type="button" data-mute aria-label="Mute video">🔊</button><input class="player-volume" data-volume type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume"><select class="player-speed" data-speed aria-label="Playback speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><button class="player-icon" type="button" data-fullscreen aria-label="Enter fullscreen">⛶</button></div>`);
   const play = player.querySelector('[data-play]');
   const progress = player.querySelector('[data-progress]');
   const current = player.querySelector('[data-current]');
@@ -23,7 +23,7 @@
   const setPlaying = () => {
     const playing = !video.paused;
     play.classList.toggle('is-playing', playing);
-    play.querySelector('.play-icon').textContent = playing ? 'â…¡' : 'â–¶';
+    play.querySelector('.play-icon').textContent = playing ? 'Ⅱ' : '▶';
     play.querySelector('.play-label').textContent = playing ? 'Pause for now' : 'Play a little video ♡';
     play.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
     player.classList.toggle('is-playing', playing);
@@ -38,9 +38,9 @@
   video.addEventListener('waiting', () => { if (!video.paused) loading.hidden = false; }); video.addEventListener('playing', () => { loading.hidden = true; });
   video.addEventListener('error', () => { loading.hidden = true; error.hidden = false; });
   progress.addEventListener('input', () => { if (Number.isFinite(video.duration)) video.currentTime = Number(progress.value) / 1000 * video.duration; });
-  const updateVolume = () => { video.volume = Number(volume.value); video.muted = video.volume === 0; mute.textContent = video.muted ? 'ðŸ”‡' : 'ðŸ”Š'; mute.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video'); };
+  const updateVolume = () => { video.volume = Number(volume.value); video.muted = video.volume === 0; mute.textContent = video.muted ? '🔇' : '🔊'; mute.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video'); };
   volume.addEventListener('input', updateVolume);
-  mute.addEventListener('click', () => { video.muted = !video.muted; mute.textContent = video.muted ? 'ðŸ”‡' : 'ðŸ”Š'; mute.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video'); });
+  mute.addEventListener('click', () => { video.muted = !video.muted; mute.textContent = video.muted ? '🔇' : '🔊'; mute.setAttribute('aria-label', video.muted ? 'Unmute video' : 'Mute video'); });
   speed.addEventListener('change', () => { video.playbackRate = Number(speed.value); });
   player.querySelector('[data-fullscreen]').addEventListener('click', () => { if (document.fullscreenElement) document.exitFullscreen?.(); else (player.requestFullscreen || player.webkitRequestFullscreen)?.call(player); });
   player.addEventListener('pointermove', scheduleHide); player.addEventListener('pointerdown', scheduleHide); player.addEventListener('focusin', () => player.classList.remove('controls-hidden')); player.addEventListener('focusout', scheduleHide);
