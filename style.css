@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+    color-scheme: dark;
+    --ink: #f8f3ff;
+    --muted: #c0b6d2;
+    --pink: #ff91c8;
+    --purple: #ad82ff;
+    --panel: #211b34;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 0 8% 48px;
+    background:
+        radial-gradient(ellipse at 50% 0%, #382044 0, transparent 43%),
+        radial-gradient(ellipse at 100% 65%, #24183a 0, transparent 38%),
+        #100e1c;
+    color: var(--ink);
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.8;
+}
+
+body > header {
+    position: relative;
+    margin: 48px auto 18px;
+    max-width: 880px;
+    color: var(--pink);
+    font-size: clamp(1.55rem, 4vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: .02em;
+    text-align: center;
+    text-wrap: balance;
+    text-shadow: 0 0 28px #ff91c844;
+}
+
+body > p {
+    max-width: 760px;
+    margin: 0 auto 15px;
+    padding: 18px 24px;
+    border: 1px solid #ffffff12;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #211c35e8, #171426e8);
+    color: var(--muted);
+    font-size: clamp(.92rem, 1.7vw, 1rem);
+    box-shadow: 0 12px 35px #00000018;
+}
+
+body > p:first-of-type {
+    color: #f3d8e9;
+    font-weight: 600;
+    text-align: center;
+}
+
+body > p:nth-of-type(2),
+body > p:nth-of-type(3),
+body > p:nth-of-type(4),
+body > p:nth-of-type(5),
+body > p:nth-of-type(6) {
+    border-left: 3px solid #ff91c888;
+}
+
+body > p:nth-of-type(n+7) {
+    border-left: 3px solid #ad82ff88;
+}
+
+body > p:nth-of-type(n+9) {
+    border-radius: 14px;
+    background: #191528cc;
+}
+
+body > p:last-of-type {
+    margin-bottom: 0;
+}
+
+.intro {
+    color: #f3d8e9;
+    font-weight: 600;
+    text-align: center;
+}
+
+.reply-card {
+    max-width: 760px;
+    margin: 48px auto 0;
+    padding: 32px 26px;
+    border: 1px solid #ff91c844;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #281e3d, #191528);
+    text-align: center;
+    box-shadow: 0 20px 60px #00000035;
+}
+
+.reply-card h2 {
+    color: var(--pink);
+    font-size: clamp(1.25rem, 3vw, 1.8rem);
+    line-height: 1.4;
+}
+
+.reply-card > p {
+    margin: 8px 0 18px;
+    color: var(--muted);
+}
+
+.reply-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.reply-card button {
+    min-height: 48px;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 999px;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.reply-card button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px #ff77b744;
+}
+
+.reply-card button:focus-visible,
+.reply-card textarea:focus-visible {
+    outline: 3px solid #f8d0e7;
+    outline-offset: 3px;
+}
+
+.yes-button {
+    background: linear-gradient(135deg, #ff66aa, #a45cff);
+}
+
+.answer-button {
+    border: 1px solid #ffffff30 !important;
+    background: #393348;
+}
+
+#answer-form {
+    max-width: 520px;
+    margin: 24px auto 0;
+    text-align: left;
+}
+
+#answer-form[hidden] {
+    display: none;
+}
+
+#answer-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--pink);
+    font-weight: 600;
+}
+
+#answer-form textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 14px;
+    padding: 13px 15px;
+    border: 1px solid #ffffff25;
+    border-radius: 14px;
+    background: #100e1c;
+    color: var(--ink);
+    font: inherit;
+    resize: vertical;
+}
+
+.response {
+    min-height: 1.8em;
+    margin: 18px 0 0 !important;
+    color: var(--pink) !important;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 0 5% 32px;
+    }
+
+    body > header {
+        margin-top: 34px;
+    }
+
+    body > p {
+        padding: 15px 17px;
+        border-radius: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
