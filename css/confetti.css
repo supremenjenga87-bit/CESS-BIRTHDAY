@@ -1,0 +1,1 @@
+.confetti{position:fixed;top:-15px;z-index:9;width:9px;height:14px;background:#f5c96c;animation:fall 2.3s var(--delay) ease-in forwards;pointer-events:none}.confetti:nth-of-type(3n){background:#f5c96c}.confetti:nth-of-type(3n + 1){background:#f092bd}@keyframes fall{to{transform:translateY(110vh) rotate(650deg);opacity:0}}

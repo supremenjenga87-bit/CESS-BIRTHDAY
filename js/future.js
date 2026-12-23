@@ -1,0 +1,1 @@
+document.querySelector('#plans').addEventListener('submit',e=>{e.preventDefault();const picks=[...e.currentTarget.querySelectorAll('input:checked')].map(x=>x.value);document.querySelector('#plan-result').textContent=picks.length?`Nice picks: ${picks.join(', ')}. No pressure — just ideas for someday.`:'Pick at least one idea that sounds fun first.'});

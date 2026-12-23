@@ -1,0 +1,2 @@
+﻿const openGift=document.querySelector('#open-gift');openGift.addEventListener('click',()=>{document.querySelector('#gift').classList.add('open');document.querySelector('#reveal').hidden=false;openGift.disabled=true;openGift.textContent='SURPRISE OPENED âœ¨';for(let i=0;i<35;i++){const bit=document.createElement('i');bit.className='confetti';bit.style.left=Math.random()*100+'vw';bit.style.setProperty('--delay',Math.random()*1+'s');document.body.append(bit);setTimeout(()=>bit.remove(),2600)}});
+
